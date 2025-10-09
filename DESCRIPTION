@@ -1,6 +1,6 @@
 Package: Keng
 Title: Knock Errors Off Nice Guesses
-Version: 2025.9.1
+Version: 2025.10.8
 Authors@R: 
     person(
     given = "Qingyao",
@@ -22,7 +22,7 @@ Description: Miscellaneous functions and data used in psychological research and
 License: CC BY 4.0
 Language: en-US
 Encoding: UTF-8
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 Imports: stats
 Suggests: ggplot2, knitr, rmarkdown, car, effectsize, tidyr, testthat
         (>= 3.0.0)
@@ -33,9 +33,9 @@ Depends: R (>= 2.10)
 LazyData: true
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2025-08-31 16:49:12 UTC; Yao
+Packaged: 2025-10-09 08:35:44 UTC; Yao
 Author: Qingyao Zhang [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-6891-5982>)
 Maintainer: Qingyao Zhang <qingyaozhang@outlook.com>
 Repository: CRAN
-Date/Publication: 2025-08-31 17:20:02 UTC
+Date/Publication: 2025-10-09 11:10:08 UTC

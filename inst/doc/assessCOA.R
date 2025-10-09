@@ -1,8 +1,10 @@
-## ----include = FALSE----------------------------------------------------------
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "##"
-)
+## ----include = FALSE, eval=FALSE----------------------------------------------
+# knitr::opts_chunk$set(
+#   collapse = TRUE,
+#   comment = "##",
+#   fig.width = 7,       # Default width: 8 inches
+#   fig.height = 5      # Default height: 5 inches
+# )
 
 ## ----setup--------------------------------------------------------------------
 library(Keng)
