@@ -347,15 +347,15 @@ vignette.</p>
 <div id="use-pearsons-r" class="section level2">
 <h2>Use Pearson’s r</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">power_r</span>(<span class="at">r =</span> <span class="fl">0.2</span>)</span></code></pre></div>
-<pre><code>## -- Given ---------------------------
-## r = 0.2
-## d = 0.4082483
-## sig_level = 0.05
-## -- Sample size planning -----------
-## power = 0.8
-## Minimum sample size = 193</code></pre>
+<pre><code>## -- Given --------------------------- 
+##  r =  0.2 
+##  d =  0.4082483 
+##  sig_level =  0.05 
+##  -- Sample size planning ----------- 
+##  power =  0.8 
+##  Minimum sample size =  193</code></pre>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">power_r</span>(<span class="at">r =</span> <span class="fl">0.2</span>))</span></code></pre></div>
-<p><img role="img" src="data:image/png;base64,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" style="display: block; margin: auto;" /></p>
+<p><img role="img" aria-label src="data:image/png;base64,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" alt style="display: block; margin: auto;" /></p>
 <p>Gignac and Szodorai (2016) recommended to consider correlations of
 0.10, 0.20, and 0.30 as relatively small, typical, and relatively large
 for individual differences research. Use 0.20 as the prior effect size
@@ -377,29 +377,29 @@ the square of 0.2. That’s 0.04.</p>
 <code>PA</code> = 2. The regression without a has one term: intercept,
 hence <code>PC</code> = 1. Then we have:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">power_lm</span>(<span class="at">PRE =</span> <span class="fl">0.04</span>)</span></code></pre></div>
-<pre><code>## -- Given ---------------------------
-## PRE = 0.04
-## f_squared = 0.04166667
-## PC = 1
-## PA = 2
-## sig_level = 0.05
-## -- Sample size planning -----------
-## Expected power = 0.8
-## Minimum sample size = 193</code></pre>
+<pre><code>## -- Given --------------------------- 
+##  PRE =  0.04 
+##  f_squared =  0.04166667 
+##  PC =  1 
+##  PA =  2 
+##  sig_level =  0.05 
+##  -- Sample size planning ----------- 
+##  Expected power =  0.8 
+##  Minimum sample size =  193</code></pre>
 <p>Accordingly, the minimum sample size for a is 193.</p>
 <p>The regression with b has three terms: intercept, X, and M, hence
 <code>PA</code> = 3. The regression without b has two terms: intercept,
 and X, hence <code>PC</code> = 2.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">power_lm</span>(<span class="at">PRE =</span> <span class="fl">0.04</span>, <span class="at">PC =</span> <span class="dv">2</span>, <span class="at">PA =</span> <span class="dv">3</span>)</span></code></pre></div>
-<pre><code>## -- Given ---------------------------
-## PRE = 0.04
-## f_squared = 0.04166667
-## PC = 2
-## PA = 3
-## sig_level = 0.05
-## -- Sample size planning -----------
-## Expected power = 0.8
-## Minimum sample size = 194</code></pre>
+<pre><code>## -- Given --------------------------- 
+##  PRE =  0.04 
+##  f_squared =  0.04166667 
+##  PC =  2 
+##  PA =  3 
+##  sig_level =  0.05 
+##  -- Sample size planning ----------- 
+##  Expected power =  0.8 
+##  Minimum sample size =  194</code></pre>
 <p>Accordingly, the minimum sample size for b is 194.</p>
 <p>Taking both a and b into account, the minimum sample size for the
 indirect effect is 194.</p>
@@ -414,15 +414,15 @@ four terms: intercept, X, W, and the interaction term X*W, hence the
 argument <code>PA</code> is 4. Following Gignac and Szodorai (2016), we
 assume the PRE of the interaction term is 0.04, then</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">power_lm</span>(<span class="at">PRE =</span> <span class="fl">0.04</span>, <span class="at">PC =</span> <span class="dv">3</span>, <span class="at">PA =</span> <span class="dv">4</span>)</span></code></pre></div>
-<pre><code>## -- Given ---------------------------
-## PRE = 0.04
-## f_squared = 0.04166667
-## PC = 3
-## PA = 4
-## sig_level = 0.05
-## -- Sample size planning -----------
-## Expected power = 0.8
-## Minimum sample size = 195</code></pre>
+<pre><code>## -- Given --------------------------- 
+##  PRE =  0.04 
+##  f_squared =  0.04166667 
+##  PC =  3 
+##  PA =  4 
+##  sig_level =  0.05 
+##  -- Sample size planning ----------- 
+##  Expected power =  0.8 
+##  Minimum sample size =  195</code></pre>
 <p>Accordingly, the minimum sample size we need is 195.</p>
 </div>
 <div id="anova" class="section level2">
@@ -445,15 +445,15 @@ hence <code>PC</code> = 5. For the PRE of all four products as a whole,
 PRE should be larger than 0.04, and we assume the PRE is 0.13 using
 Cohen’s (1988) criterion for medium effect size. Then we have,</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">power_lm</span>(<span class="at">PRE =</span> <span class="fl">0.13</span>, <span class="at">PC =</span> <span class="dv">5</span>, <span class="at">PA =</span> <span class="dv">9</span>)</span></code></pre></div>
-<pre><code>## -- Given ---------------------------
-## PRE = 0.13
-## f_squared = 0.1494253
-## PC = 5
-## PA = 9
-## sig_level = 0.05
-## -- Sample size planning -----------
-## Expected power = 0.8
-## Minimum sample size = 94</code></pre>
+<pre><code>## -- Given --------------------------- 
+##  PRE =  0.13 
+##  f_squared =  0.1494253 
+##  PC =  5 
+##  PA =  9 
+##  sig_level =  0.05 
+##  -- Sample size planning ----------- 
+##  Expected power =  0.8 
+##  Minimum sample size =  94</code></pre>
 <p>Accordingly, the minimum sample size we need is 94.</p>
 </div>
 <div id="control-for-other-covariates" class="section level2">
@@ -464,15 +464,15 @@ same, the addition of other covariates only changes PC and PA. For
 example, if we additionally control for gender and age, then for the
 moderation model we have:</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">power_lm</span>(<span class="at">PRE =</span> <span class="fl">0.04</span>, <span class="at">PC =</span> <span class="dv">5</span>, <span class="at">PA =</span> <span class="dv">6</span>)</span></code></pre></div>
-<pre><code>## -- Given ---------------------------
-## PRE = 0.04
-## f_squared = 0.04166667
-## PC = 5
-## PA = 6
-## sig_level = 0.05
-## -- Sample size planning -----------
-## Expected power = 0.8
-## Minimum sample size = 197</code></pre>
+<pre><code>## -- Given --------------------------- 
+##  PRE =  0.04 
+##  f_squared =  0.04166667 
+##  PC =  5 
+##  PA =  6 
+##  sig_level =  0.05 
+##  -- Sample size planning ----------- 
+##  Expected power =  0.8 
+##  Minimum sample size =  197</code></pre>
 <p>Accordingly, the minimum sample size we need is 197.</p>
 <p><strong>Ideally</strong> assuming the PRE of the focal predictor(s)
 keeping constant, when the number of the covariate(s) increases by one,
