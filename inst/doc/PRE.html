@@ -358,19 +358,19 @@ are factors (i.e., categorical variables). Then we conduct anova using
 <code>effectsize::eta_squared()</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># factor gender and class</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>depress_factor <span class="ot">&lt;-</span> depress</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>depress_factor<span class="sc">$</span>class <span class="ot">&lt;-</span> <span class="fu">factor</span>(depress_factor<span class="sc">$</span>class, <span class="at">labels =</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>,<span class="dv">9</span>,<span class="dv">12</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>depress_factor<span class="sc">$</span>class <span class="ot">&lt;-</span> <span class="fu">factor</span>(depress_factor<span class="sc">$</span>class, <span class="at">labels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>depress_factor<span class="sc">$</span>gender <span class="ot">&lt;-</span> <span class="fu">factor</span>(depress_factor<span class="sc">$</span>gender, <span class="at">labels =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>))</span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>anova.fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> gender <span class="sc">+</span> class, depress_factor)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>anova.fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> gender <span class="sc">+</span> class, depress_factor)</span>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="fu">Anova</span>(anova.fit, <span class="at">type =</span> <span class="dv">3</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; Anova Table (Type III tests)</span></span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; Response: dm1</span></span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;             Sum Sq Df  F value Pr(&gt;F)    </span></span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; (Intercept) 67.166  1 464.5565 &lt;2e-16 ***</span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; gender       0.025  1   0.1758 0.6760    </span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; class        0.729  3   1.6808 0.1768    </span></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; Residuals   12.868 89                    </span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; Response: depr1</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;              Sum Sq  Df   F value  Pr(&gt;F)    </span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; (Intercept) 142.363   1 1040.8995 &lt; 2e-16 ***</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; gender        0.134   1    0.9811 0.32335    </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; class         1.461   3    3.5603 0.01554 *  </span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; Residuals    23.114 169                      </span></span>
 <span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
 <span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
 <span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
@@ -379,82 +379,82 @@ are factors (i.e., categorical variables). Then we conduct anova using
 <span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt; Parameter | Eta2 (partial) |               95% CI</span></span>
 <span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt; -------------------------------------------------</span></span>
-<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt; gender    |       0.001972 | [0.000000, 1.000000]</span></span>
-<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt; class     |       0.053619 | [0.000000, 1.000000]</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt; gender    |       0.005772 | [0.000000, 1.000000]</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt; class     |       0.059444 | [0.006571, 1.000000]</span></span>
 <span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt; - One-sided CIs: upper bound fixed at [1.000000].</span></span></code></pre></div>
 <p>Then we conduct regression analysis and compute <em>PRE</em>. For
 <code>class</code> with four levels: 3, 5, 9, and 12, we dummy-code it
 using <code>ifelse()</code> with the class12 as the reference group.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># class3 indicates whether the class is class3 </span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>depress<span class="sc">$</span>class3 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(depress<span class="sc">$</span>class <span class="sc">==</span> <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>depress<span class="sc">$</span>class3 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(depress<span class="sc">$</span>class <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co"># class5 indicates whether the class is class5 </span></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>depress<span class="sc">$</span>class5 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(depress<span class="sc">$</span>class <span class="sc">==</span> <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>depress<span class="sc">$</span>class5 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(depress<span class="sc">$</span>class <span class="sc">==</span> <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co"># class9 indicates whether the class is class9 </span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>depress<span class="sc">$</span>class9 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(depress<span class="sc">$</span>class <span class="sc">==</span> <span class="dv">9</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span></code></pre></div>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>depress<span class="sc">$</span>class9 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(depress<span class="sc">$</span>class <span class="sc">==</span> <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span></code></pre></div>
 <p>We compute the <em>PRE</em> of <code>gender</code> though comparing
 Model A with <code>gender</code> against Model C without
 <code>gender</code>.</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>fitC <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9, depress)</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9 <span class="sc">+</span> gender, depress)</span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>fitC <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9, depress)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9 <span class="sc">+</span> gender, depress)</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">compare_lm</span>(fitC, fitA), <span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;                      Baseline       C       A  A vs. C</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; SSE                      13.6 12.8932 12.8678  0.02542</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; n                        94.0 94.0000 94.0000 94.00000</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; Number of parameters      1.0  4.0000  5.0000  1.00000</span></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; df                       93.0 90.0000 89.0000  1.00000</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; R_squared                  NA  0.0530  0.0549  0.00187</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; f_squared                  NA  0.0560  0.0581  0.00198</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; R_squared_adj              NA  0.0214  0.0124       NA</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; PRE                        NA  0.0530  0.0549  0.00197</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; F(PA-PC,n-PA)              NA  1.6791  1.2917  0.17583</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; p                          NA  0.1771  0.2794  0.67599</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; PRE_adj                    NA  0.0214  0.0124 -0.00924</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; power_post                 NA  0.4263  0.3887  0.06993</span></span></code></pre></div>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;                      Baseline        C        A   A vs. C</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; SSE                      24.7  23.2482  23.1140  1.34e-01</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; n                       174.0 174.0000 174.0000  1.74e+02</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; Number of parameters      1.0   4.0000   5.0000  1.00e+00</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; df                      173.0 170.0000 169.0000  1.00e+00</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; R_squared                  NA   0.0581   0.0635  5.44e-03</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; f_squared                  NA   0.0616   0.0678  5.81e-03</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; R_squared_adj              NA   0.0414   0.0413        NA</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; PRE                        NA   0.0581   0.0635  5.77e-03</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; F(PA-PC,n-PA)              NA   3.4929   2.8646  9.81e-01</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; p                          NA   0.0170   0.0249  3.23e-01</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; PRE_adj                    NA   0.0414   0.0413 -1.11e-04</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; power_post                 NA   0.7720   0.7683  1.66e-01</span></span></code></pre></div>
 <p>Compare gender’s <em>PRE</em> and partial Eta-squared. They should be
 equal.</p>
 <p>We compute the <em>PRE</em> of <code>class</code>. Note that in
 regression, the <em>PRE</em> of <code>class</code> is the <em>PRE</em>
 of all <code>class</code>’s dummy codes: <code>class3</code>,
 <code>class5</code>, and <code>class9</code>.</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>fitC <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> gender, depress)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9 <span class="sc">+</span> gender, depress)</span>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>fitC <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> gender, depress)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9 <span class="sc">+</span> gender, depress)</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">compare_lm</span>(fitC, fitA), <span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;                      Baseline        C       A A vs. C</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; SSE                      13.6 13.59681 12.8678  0.7291</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; n                        94.0 94.00000 94.0000 94.0000</span></span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; Number of parameters      1.0  2.00000  5.0000  3.0000</span></span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; df                       93.0 92.00000 89.0000  3.0000</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; R_squared                  NA  0.00132  0.0549  0.0535</span></span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; f_squared                  NA  0.00132  0.0581  0.0567</span></span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; R_squared_adj              NA -0.00953  0.0124      NA</span></span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; PRE                        NA  0.00132  0.0549  0.0536</span></span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; F(PA-PC,n-PA)              NA  0.12165  1.2917  1.6808</span></span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; p                          NA  0.72805  0.2794  0.1768</span></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; PRE_adj                    NA -0.00953  0.0124  0.0217</span></span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; power_post                 NA  0.06376  0.3887  0.4266</span></span></code></pre></div>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;                      Baseline         C        A  A vs. C</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; SSE                      24.7  24.57485  23.1140   1.4608</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; n                       174.0 174.00000 174.0000 174.0000</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; Number of parameters      1.0   2.00000   5.0000   3.0000</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; df                      173.0 172.00000 169.0000   3.0000</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; R_squared                  NA   0.00431   0.0635   0.0592</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; f_squared                  NA   0.00433   0.0678   0.0632</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; R_squared_adj              NA  -0.00148   0.0413       NA</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; PRE                        NA   0.00431   0.0635   0.0594</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; F(PA-PC,n-PA)              NA   0.74436   2.8646   3.5603</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; p                          NA   0.38947   0.0249   0.0155</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; PRE_adj                    NA  -0.00148   0.0413   0.0427</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; power_post                 NA   0.13765   0.7683   0.7806</span></span></code></pre></div>
 <p>Compare class’s <em>PRE</em> and partial Eta-squared. They should be
 equal.</p>
 <p>We compute the <em>PRE</em> of the full model(Model A). The
 <em>PRE</em> (partial R-squared or partial Eta-squared) of the full
 model is commonly known as the R-squared or Eta-squared of the full
 model.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>fitC <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> <span class="dv">1</span>, depress)</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">lm</span>(dm1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9 <span class="sc">+</span> gender, depress)</span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>fitC <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> <span class="dv">1</span>, depress)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>fitA <span class="ot">&lt;-</span> <span class="fu">lm</span>(depr1 <span class="sc">~</span> class3 <span class="sc">+</span> class5 <span class="sc">+</span> class9 <span class="sc">+</span> gender, depress)</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">compare_lm</span>(fitC, fitA), <span class="at">digits =</span> <span class="dv">3</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;                      Baseline        C       A A vs. C</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; SSE                      13.6 1.36e+01 12.8678  0.7470</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; n                        94.0 9.40e+01 94.0000 94.0000</span></span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; Number of parameters      1.0 1.00e+00  5.0000  4.0000</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; df                       93.0 9.30e+01 89.0000  4.0000</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; R_squared                  NA 6.52e-16  0.0549  0.0549</span></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; f_squared                  NA 6.66e-16  0.0581  0.0581</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; R_squared_adj              NA 7.77e-16  0.0124      NA</span></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; PRE                        NA 6.66e-16  0.0549  0.0549</span></span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; F(PA-PC,n-PA)              NA       NA  1.2917  1.2917</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; p                          NA       NA  0.2794  0.2794</span></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; PRE_adj                    NA 6.66e-16  0.0124  0.0124</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; power_post                 NA       NA  0.3887  0.3887</span></span></code></pre></div>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;                      Baseline        C        A  A vs. C</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; SSE                      24.7 2.47e+01  23.1140   1.5672</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; n                       174.0 1.74e+02 174.0000 174.0000</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; Number of parameters      1.0 1.00e+00   5.0000   4.0000</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; df                      173.0 1.73e+02 169.0000   4.0000</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; R_squared                  NA 1.44e-16   0.0635   0.0635</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; f_squared                  NA 2.22e-16   0.0678   0.0678</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; R_squared_adj              NA 0.00e+00   0.0413       NA</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; PRE                        NA 1.11e-16   0.0635   0.0635</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; F(PA-PC,n-PA)              NA       NA   2.8646   2.8646</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; p                          NA       NA   0.0249   0.0249</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; PRE_adj                    NA 1.11e-16   0.0413   0.0413</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; power_post                 NA       NA   0.7683   0.7683</span></span></code></pre></div>
 <p>As shown, the <em>PRE</em> of Model A against Model C is equal to
 Model A’s R_squared. Taken the loss of precision into consideration,
 Model C’s R_squared is zero.</p>

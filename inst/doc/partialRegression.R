@@ -10,8 +10,8 @@ data(depress)
 
 ## -----------------------------------------------------------------------------
 # multiple regression
-fitC <- lm(dm1 ~ em1 + am1, depress)
-fitA <- lm(dm1 ~ pm1 + em1 + am1, depress)
+fitC <- lm(depr1 ~ cope_emo1 + cope_avo1, depress)
+fitA <- lm(depr1 ~ cope_task1 + cope_emo1 + cope_avo1, depress)
 summary(fitA)
 
 ## -----------------------------------------------------------------------------
@@ -21,8 +21,8 @@ anova(fitC, fitA)
 print(compare_lm(fitC, fitA), digits = 3)
 
 ## -----------------------------------------------------------------------------
-dm_res <- lm(dm1 ~ em1 + am1, depress)$residuals
-pm_res <- lm(pm1 ~ em1 + am1, depress)$residuals
+dm_res <- lm(depr1 ~ cope_emo1 + cope_avo1, depress)$residuals
+pm_res <- lm(cope_task1 ~ cope_emo1 + cope_avo1, depress)$residuals
 resDat <- data.frame(dm_res, pm_res)
 cor(dm_res, pm_res)
 
