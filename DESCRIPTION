@@ -1,6 +1,6 @@
 Package: Keng
 Title: Knock Errors Off Nice Guesses
-Version: 2026.9.0
+Version: 2026.12.1
 Authors@R: 
     person(
     given = "Qingyao",
@@ -33,11 +33,11 @@ BugReports: https://github.com/qyaozh/Keng/issues
 Depends: R (>= 3.5)
 LazyData: true
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2026-09-01 07:59:00 UTC; Yao
+Packaged: 2026-11-28 07:25:47 UTC; Yao
 Author: Qingyao Zhang [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-6891-5982>)
 Maintainer: Qingyao Zhang <qingyaozhang@outlook.com>
 Repository: CRAN
-Date/Publication: 2026-09-01 11:40:23 UTC
+Date/Publication: 2026-11-28 07:40:02 UTC

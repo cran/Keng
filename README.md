@@ -5,11 +5,14 @@
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/Keng)](https://CRAN.R-project.org/package=Keng)
+[![GitHub
+status](https://img.shields.io/github/r-package/v/qyaozh/Keng)](https://github.com/qyaozh/Keng)
+[![CRAN status](https://www.r-pkg.org/badges/version/Keng)![CRAN
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/Keng)](https://CRAN.R-project.org/package=Keng)
 <!-- badges: end -->
 
-`Keng` is the abbreviation of “Knock Errors off Nice Guesses.” Hope the
+`Keng` is the Wade-Giles romanization of the Chinese character “庚”, and
+is also the abbreviation of “Knock Errors off Nice Guesses.” Hope the
 functions and data gathered in the `Keng` package help to ease your
 life.
 
@@ -48,6 +51,10 @@ from the D (depression) research.
 
 Four data sets (i.e., `well`, `well1`, `well2`, `well3`) from the W
 (well-being) research.
+
+### Distribution
+
+`dtukey()` computes the density of the studentized range distribution.
 
 ### Variable transformation
 
